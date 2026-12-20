@@ -42,3 +42,22 @@ Severity: SEV1 money integrity, unauthorized exposure, confirmed fraud, complete
 5. Document root cause, incident timeline, owner, corrective actions, test and follow-up; report redacted summary.
 
 Require tabletop and sandbox drills for duplicate callbacks, provider outage, payout uncertainty, restore, cross-tenant leakage and sensitive log payload prior to launch. Monitoring and incident drills have not run because runtime is absent.
+
+## Deep-audit operational checks (Proposal, 2026-12-21)
+
+Align workflow IDs and financial vectors with [workflow/state contracts](docs/architecture/workflow-state-contracts.md), [financial contract](docs/architecture/financial-contract.md) and [authorization contract](docs/architecture/authorization-contract.md).
+
+| Signal | Detect and respond |
+|---|---|
+| Late/out-of-order/mismatched payment | Count, amount and age by safe provider class; any mismatch enters reviewed exception, do not accept blind allocation |
+| Unknown payout/refund and reservations | Oldest unresolved operation, reserved amount and reconciliation lag; high-risk status query, freeze unsafe outflow, no double retries |
+| Restricted funds/period closure | Unexplained negative available, duplicate journal, unbalanced postings or unapproved transfers: SEV1, pause impacted money mutations; finance reconciliation |
+| Stale campaign/partner verification | Expiry, review queue/hold age, missing evidence, delayed re-verification; notify authorized staff and enforce category/status gate |
+| Stalled/surplus/closed funds | Age, unallocated amount and case outcomes; open eligibility review with notices, never timer-controlled disposal |
+| Publication/data confidentiality | Unexpected unapproved page/index/media/analytics event; remove exposure, revoke URLs/cache/keys, assess incident per policy |
+| Ads/promotion | Spend vs approved cap, attribution dedupe, consent suppression and disallowed event count; disable offending integration/spend |
+| Recurring/fulfillment | Duplicate/failed occurrences, cancellation race, late/failed qurban reservation, partial delivery evidence; pause and reconcile |
+| Domain and integrations | TLS/DNS challenge, invalid host attempts, webhook dead letters and signature/replay failure; revoke unsafe mapping, throttle |
+| Legal/reporting | Due report/permit renewal, control gate misconfiguration; alert assigned owner and suspend affected regulated functions |
+
+Define thresholds, escalation recipients, quiet hours, retention and provider SLA after pilot (not hard-coded competitor policies). Alert indexes must not expose donor names, medical data, sensitive campaign/referrer or bank identifiers. Incident evidence is access-restricted and reconciled against provider/bank before reopening. Exercise EC-01–20, V-01–20 and AUTH-01–12 where relevant. No metrics currently measured.

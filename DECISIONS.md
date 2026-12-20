@@ -41,3 +41,20 @@ DEC-001 identifies the requested brand, NOT proof of rights, affiliation, permit
 | OQ-012 | Confirm operational staffing and maker/checker, risk escalation, field verification, support and audit ownership | Owner/operations | Blocks production readiness |
 
 Research context: existing public [sedekahrombongan.com](https://sedekahrombongan.com/) presents a social organization; no project affiliation is claimed. Regulator and benchmark links are in PRD. Public repository: do not commit credentials, internal personal information, identity documents, sensitive real cases or confidential agreements.
+
+## Additional open questions from deep audit (2026-12-21)
+
+Existing DEC-001–002 remain unchanged; all PROP-001–007 remain unapproved. Detailed capability, workflow, financial and authorization contracts are proposals supporting the agreed direction. Do not infer owner acceptance of release scope from the request to improve documentation.
+
+| ID | Open question / evidence required | Decision owner (proposed) | Gate |
+|---|---|---|---|
+| OQ-013 | Campaign types, minimum criteria, prohibited categories, emergency path, publication/closure, target/period edits, acceptance of late and over-target payments; outcome death/need resolved | Product, operations, legal | P1 campaign and donor protection |
+| OQ-014 | Payment method catalog/fees/limits, payer vs principal charges, authorized offline/manual and duplicate/mismatch handling, receipt/tax proof, settlement and provider refund/chargeback capability; confirm PBI 10/2025/PADG 32/2025 applicability and merchant scope | Finance/legal/engineering | P1 funds, OQ-003/005 |
+| OQ-015 | Payout rules (direct beneficiary/provider/partner), verified payee changes, evidence by category, thresholds and maker-checker, unclaimed/remaining/returned money, refund and lawful reallocation | Finance, operations, legal/sharia | P1 movement, OQ-006 |
+| OQ-016 | Ownership/scopes and staff roles, approval separation for policy/fees/payee/payout/refund, high-risk break-glass, consent and data handling incl. minors/medical | Security/legal/operations | P1 access, OQ-009/012 |
+| OQ-017 | Fundraiser eligibility/attribution policy, partner co-branding, promotion/ad budget sources, limits, consent and event privacy; decide whether any compensated activity is allowed | Product, legal, marketing/finance | P2 growth; disabled until approved |
+| OQ-018 | Recurring mandate and fallback, qurban inventory/cutoff, fidyah/zakat calculation review, wakaf restrictions, approved religious partner proof; wallet-like feature and vouchers only if authorized | Sharia/legal/finance/product | P3 individually gated |
+| OQ-019 | Institutional grant/matching, field logistics, impact indicators and audit report methodology; exact pilot KPIs/capacity and future scope | Product/operations/finance | P2/P4 |
+| OQ-020 | Visual research/brand direction, usability with target donor/partner/staff, original screen prototypes, accessibility and approved evidence | Owner/design | Prior to visual freeze |
+
+Use [PRD](PRD.md) capability register, [workflow contracts](docs/architecture/workflow-state-contracts.md), [financial contract](docs/architecture/financial-contract.md), [authorization contract](docs/architecture/authorization-contract.md) to evaluate scenarios. When accepted, add decisions/ADR with exact version, rationale, tradeoff and test impact; keep unapproved proposals flagged.

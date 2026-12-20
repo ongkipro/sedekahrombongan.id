@@ -33,3 +33,12 @@ There is no framework, package manifest, database, environment file, application
 This is a public repository. Never commit provider secrets, personal identifiers, donor records, KYC/medical documents or private agreements. Use synthetic examples. No public fundraising, payment production credentials, real fund movement, sensitive data collection or claims of official affiliation until the launch gates in RELEASE.md and DECISIONS.md are satisfied.
 
 All implementation work must pass requirement-level acceptance criteria and explicit verification; a filled document does not equal a completed application.
+
+## Deep-audit companion contracts (v0.2)
+
+- [Competitive evidence](design/refs/competitive-evidence.md) — 22 grouped public references, observation and coverage gaps.
+- [Workflow/state contracts](docs/architecture/workflow-state-contracts.md) — 20 workflows and 20 failure scenarios.
+- [Financial contract](docs/architecture/financial-contract.md) — 15 invariants and 20 accounting test vectors.
+- [Authorization contract](docs/architecture/authorization-contract.md) — role/action matrix, data classes and 12 negative checks.
+
+PRD preserves original FR-01–20 and adds 100 capability-level requirements with specific rule and acceptance scenario; proposals must be reviewed prior to implementation. See updated STATUS.md and OPEN questions in DECISIONS.md. No runtime exists.

@@ -61,3 +61,11 @@ Recommendation: A for public warmth and B's information hierarchy for private wo
 3. Design actual component library and prototype with realistic synthetic content, not fabricated trust signals.
 4. Review narrow (360/390px), tablet (768px), large desktop (1280/1440px), keyboard, zoom and long Bahasa Indonesia content; support RTL only where necessary.
 5. Document accepted decisions and design comparisons; link artifacts in DESIGN.md. Accessibility/compliance and finance review required for checkout/verification/payout.
+
+## Deep-audit reference update (2026-12-21)
+
+[Competitive evidence register](refs/competitive-evidence.md) now records 22 grouped public evidence entries, including campaign amendment, homepage curation, assisted promotion, explicit ad costs, evidence and refund policies, institutional partnership and donor privacy. Reference method is text/public documentation; visual viewport captures are still missing, so visual design decisions are proposals.
+
+Additional scope for design review: explicit operator identity; proof vs payment vs delivery; charge/fee/amount clarity, donation anonymous vs receipt identity, stale/mismatch/late payment; donor complaint and refund; halted/closed and changed beneficiary; consent/marketing; tenant and role switch; review queues and sensitive evidence; payout unknown/returned; partner domain verification; conditional religious product type and actual fulfillment. Screen state details in [../DESIGN.md](../DESIGN.md), workflow contract in [../docs/architecture/workflow-state-contracts.md](../docs/architecture/workflow-state-contracts.md).
+
+Before visual freeze: owner confirms brand rights/assets and chosen direction; design lawful reference captures at stated narrow/wide widths, original screen maps and synthetic prototypes; record review, intentional deviations and actual measured accessibility in the prescribed supporting folders. No visual parity or implementation claimed.

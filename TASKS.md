@@ -33,3 +33,20 @@ This is a dependency roadmap, not a second task list; create actionable tasks on
 - P4: corporate/grants (FR-18), advanced impact and platform scaling (FR-19,20). Native app only if measured need.
 
 Deferral/gates are explicit: no self-issued wallet, no arbitrary fund reallocation, no unapproved collection/category, no compensation or automated adverse decisions. Track changes only here, link evidence in BUILD-LOG.md, update STATUS.md at handoff.
+
+## Deep-audit acceptance expansion (2026-12-21)
+
+No implementation tasks promoted to READY. Keep SR-P0-01–08 active; new open questions attach to them rather than creating competing task backlogs. Each check is reviewable; tests become runnable only after actual scaffold.
+
+| Active gate | Additional completion evidence required |
+|---|---|
+| SR-P0-01 | OQ-001–002, legal entity and operator model, rights and scope, permitted giving/campaign types; no live activity until independently verified |
+| SR-P0-02 | OQ-003/005/014, approved PSP/custody/method/refund/fee choices and balanced illustrative examples; walk FIN-01–15 and V-01–20 in financial contract, sign off actual chart and sandbox plan |
+| SR-P0-03 | OQ-004/018, independent type/partner eligibility matrix, religious proof and fulfillment, recurring and wallet gates; confirm unsupported categories disabled |
+| SR-P0-04 | OQ-006/009/012/013/015/016, review workflow/authorization/data classification, payout/beneficiary edge cases, allowed evidence, role separation and incident/appeal policy; trace EC-01–20 and AUTH-01–12 |
+| SR-P0-05 | OQ-008/020, benchmark evidence then actual viewport captures, synthetic original design, screen states and approval; do not claim rendered review before it exists |
+| SR-P0-06 | OQ-007, approved architecture and adapter boundaries, transactional state/ledger/role test plan, threat model, observability and recovery; actual stack ADR |
+| SR-P0-07 | OQ-010/011/017/019, review FR-01–20 and all 100 capability-level requirements, choose priority and eligibility, map each to intended WF/test, obtain explicit scope approval; defer remaining with rationale |
+| SR-P0-08 | P1 release checklist, pilot KPI/SLO and data, legal/finance/ops sign-off, test traceability; no real money without release gates |
+
+Allowed paths expand for relevant existing tasks only: SR-P0-02/04/06/08 may update docs/architecture/ contracts; SR-P0-05 may update design/refs/ evidence; SR-P0-07 uses PRD and links only. Preserve approved facts; changes to policy/financial rules require review. Implementation tasks must bind one primary capability ID, prerequisite approvals, actual allowed code paths and exact verified command/test case, not merely a feature label. Archive completed work per AGENTS.md after evidence.

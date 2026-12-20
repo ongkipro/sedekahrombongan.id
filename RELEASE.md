@@ -43,3 +43,16 @@ Trigger on money integrity exception, security exposure, unacceptable error rate
 ## Release record
 
 No code or runtime available; all production checks and deployment skipped. The current deliverable is documentation only. Future release record: date, version/tag, commit, scope, approvers, exact tested commands, evidence, rollout result, incidents, rollback outcome and follow-up.
+
+## Deep-audit additional release gates (2026-12-21)
+
+- [ ] Trace each selected capability (FR-xx.10–14) to accepted scope/requirement, workflow and a runnable test/evidence; explicitly defer the remainder. Include negative and recovery paths, not just happy path.
+- [ ] Validate all applicable [WF-01–20/EC-01–20](docs/architecture/workflow-state-contracts.md), [FIN-01–15/V-01–20](docs/architecture/financial-contract.md), [AUTH-01–12](docs/architecture/authorization-contract.md); test with synthetic data, real transaction locks and provider sandbox. Record skipped cases and rationale; P1 cannot skip financial/authorization integrity.
+- [ ] Confirm legal and finance decisions OQ-013–018: campaign closure/late payment, beneficiary outcome and surplus, eligible charges, approved PSP scope including current BI 2026 regulatory framework, payee and independent approvals, refund/reallocation, ads, recurring and religious categories; gated items disabled.
+- [ ] Validate exact provider success/settlement/payout semantics and fee quote; reconciliation batch and mismatch, refund/return/chargeback, backup/restore and unknown result. Simulate incident before re-enable.
+- [ ] Verify controlled permission matrix, data classification, consent revocation, file/URL/caching/export restrictions and audit; no medical/child/payment PII in external ads/logs.
+- [ ] Validate public and workspace UI against [brief](design/brief.md) and [DESIGN](DESIGN.md), original brand approval, accessibility and all pending/held/expired/partial/refund/error screens at narrow/wide.
+- [ ] Reconcile operational staff, support, case handling and report methods; unapproved pilot/corporate/matching/co-branding/payment type remains disabled.
+- [ ] Confirm feature flags on server and UI, documented operational kill switch, emergency rollback with immutable journal/replay and provider reconciliation. No data loss or silent charge retry.
+
+Release sign-off should be a table with gate ID, named accountable role, evidence link/commit, status and residual risk. Actual release, approval and test execution remain absent; documentation audit is not go-live approval.

@@ -28,3 +28,16 @@ No application directories, package files, lockfiles, tests, API routes, migrati
 After stack/scaffold approval, record actual frontend routes, backend entrypoints, domain modules, schema/migrations, scripts, worker jobs, provider adapters, tests and infrastructure paths. Include owner, public/private boundary, module dependencies and requirement IDs. Confirm paths with Git tree and code/config inspection; never invent paths.
 
 Keep this file synchronized when real code moves. Do not create speculative directories simply to match a planning diagram. Existing supporting folders are governed by AGENTS.md.
+
+## Deep-audit supporting documentation inventory (2026-12-21)
+
+The following Markdown paths are added under owner-prescribed supporting folders (AGENTS.md); they are documentation, not code:
+
+| Path | Responsibility |
+|---|---|
+| docs/architecture/workflow-state-contracts.md | Proposed lifecycle transition, sequence, workflow and edge-case contract |
+| docs/architecture/financial-contract.md | Proposed financial data/accounting/reconciliation integrity |
+| docs/architecture/authorization-contract.md | Proposed authorization and data ownership/permission boundaries |
+| design/refs/competitive-evidence.md | Public benchmark text observations/source register |
+
+The repository is still documentation-only. No application source paths, executable commands or deployed components have been added.

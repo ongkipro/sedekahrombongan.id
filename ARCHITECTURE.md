@@ -130,3 +130,45 @@ Separate dev/sandbox, staging and production projects/accounts. Synthetic fixtur
 ## Validation plan
 
 Test domain rules with unit tests, API authz and tenant negative cases, webhook duplicates/out-of-order/mismatch, concurrent payouts, ledger balance/reversal, failed messages, rollback, fallback and data recovery. Contract-test sandbox providers; use integration tests with realistic transactional DB. Load tests and accessibility/security validation before production. No test executed because code does not exist yet.
+
+## Deep-audit refinement (0.2, 2026-12-21)
+
+The initial conceptual diagram remains a proposal. The following linked contracts are now necessary implementation inputs; none prove actual code exists:
+- [Workflow/state contracts](docs/architecture/workflow-state-contracts.md): 20 lifecycle workflows, independent state dimensions, sequencing and 20 negative scenarios.
+- [Financial integrity contract](docs/architecture/financial-contract.md): 15 financial invariants, illustrative journal, 20 test vectors, PSP selection criteria.
+- [Authorization/data contract](docs/architecture/authorization-contract.md): scoped role/action and data classification matrices, 12 authorization checks.
+
+### Additional process boundaries
+
+Campaign approval and collection eligibility are different; public projection must evaluate hold/expiry and authoritative checkout must re-check. A late valid payment after expiry/hold must be recorded or reconciled in a controlled exception workflow; never discard externally received money. Provider confirmation, cleared settlement, available fund, reserved payout, settled transfer and verified delivery are independently represented. Partner status, permit eligibility, bank/payee version and risk holds independently gate mutation. Use unique domain/policy versions; no fee recalculation of historical intent.
+
+### Additional logical entities (proposal)
+
+| Entity / relation | Primary constraint |
+|---|---|
+| CampaignTemplate, CollectionWindow, AmendmentRequest, PublicationRevision, CurationSlot, ContentPage | Versioned approved content; effective time, locale, no public indexing of draft/private records |
+| PayerIdentity, ReceiptClaim, ReceiptVersion, DonationDedication, SavedCampaign, ConsentPurpose | Payer vs public display separate; verified claim, no sensitive data in projection |
+| PaymentQuote, PaymentMethodPolicy, OfflineContribution, StatementImport, BankMatch, PeriodClose | Unique external references, immutable quote, verified offline authorization/statement |
+| FundPurposePolicy, FeeComponent, BudgetReservation, PayoutApproval, PayoutReturn, Dispute, ShortfallCase | Restricted fund rules, locked available balance, maker-checker, uncertain attempt remains reserved |
+| CaseOutcome, EvidencePermission, ProviderInstitution, FieldAssignment, DeliveryBatch, DeliveryItem | Assigned confidential records; independent verification of actual delivery/consent |
+| FundraiserMembership, AttributionPolicy, AttributionEvent, PromotionAgreement, PromotionBudget, ExpenseProof | Tenant-scoped events, settled/refunded adjustment, separate approved funding source |
+| ScheduledOccurrence, MandateVersion, ProviderStatusQuery | Unique schedule occurrence and authoritative provider result, cancellation safe |
+| DomainChallenge, ThemeVersion, IntegrationCredential, OutboundDeliveryAttempt | Domain ownership, allowlisted structured config, scoped rotation/signatures |
+| ReligiousTypePolicy, AuthorizedPartnerScope, ZakatCalculationVersion, QurbanPackageReservation, FulfillmentCertificate | Per-type gates/eligibility and purpose-specific fulfillment; no self-authorized religious proof |
+| GrantAgreement, MatchingRule, SponsorSettlement, ImpactMetricVersion, ReportSnapshot | Confirmed funds not pledges, versioned reproducible claims |
+
+These are logical relationships, not final schema names. Design foreign keys, unique business keys, row/tenant authorization, deletion/retention, indexing and transaction isolation in reviewed ADRs. Build migrations with expand/contract and data backfill/reconciliation; no destructive migration of posted journals.
+
+### Proposed adapter boundaries and idempotency
+
+Use explicit interfaces for payment creation, verified callback, status query, settlement statement, payout, refund and mandate only when provider supports and terms permit. No generic retry on timeout. Persist operation and idempotency key before sending (or use reliable outbox), query by stable reference when unknown, and reconcile asynchronously. Use unique provider/event/account composite key, transaction/correlation IDs, scoped routing, allowlisted signed outgoing hooks, rate limits and queue backpressure. A provider success event may arrive after app expiry or earlier status; state contract and reconciliation determine handling. Each integration must have sandbox fixtures, docs and revocation/rotation procedure.
+
+### Proposed runtime and data verification
+
+- Contracts: FR capabilities → workflow → domain rules → API/authz/ledger test → E2E scenario; record evidence per stable ID.
+- Security/privacy: tenant cross-read/write/export/file/cache/queue, stale access, unauthorized consent, privileged separation, malicious redirects/files, secret redaction; verify trusted proxy and host routing.
+- Finance: all FIN/V cases in contract; simulate real DB locking and webhook ordering; bank/provider statement comparison; recovery drill including confirmed external money.
+- Operational: feature flags gate categories/methods/tenants; monitor queue lag, unknown payout/refund, stale documents, stalled funds, publication state, domain expiry. A fail-safe must halt dangerous writes and preserve receipts/ledger.
+- Regulatory: evaluate PBI 10/2025 and PADG 32/2025 effective March 2026 alongside approved PSP agreement. See financial contract. No live provider architecture is selected.
+
+Actual stack, schemas, route names, SLAs, custody and deployment remain unresolved. Do not scaffold based on assumptions; [DECISIONS](DECISIONS.md) and [TASKS](TASKS.md) govern approval.

@@ -61,3 +61,29 @@ Target WCAG 2.2 AA: meaningful semantic headings/landmarks, visible focus, full 
 ## Design readiness
 
 Candidate visual direction is deliberately not frozen. Owner must approve actual identity, logo, visual route, typography and responsive screen prototypes. Use synthetic data and distinct design, not copied layouts. Test flows at 360, 390, 768, 1280, 1440 px, zoom and keyboard. Link reviewed captures/visuals under the folders prescribed in AGENTS.md when available. No UI was rendered or visually verified yet.
+
+## Deep-audit interaction coverage (Proposal, 2026-12-21)
+
+The initial color/font choices remain candidates. Source observations: [competitive evidence](design/refs/competitive-evidence.md). Wireframes and screenshots not yet produced. Extend screen state inventory before visual freeze; use original hierarchy, not traced competitor layout.
+
+| Flow | Must visualize and test |
+|---|---|
+| Home/discovery | eligible featured, urgent with verified context, category/giving type distinct, search/filter/sort, empty/offline/error, inactive collection hidden, canonical share, no fake counts |
+| Campaign detail | fixed/ongoing/pooled, verified scope, itemized budget/fees/assisted promotion where approved, gross/net/date definitions, separate delivery, reported/paused/closed/overfunded, amendment and corrected update history |
+| Checkout | guest/authenticated, anonymity vs receipt identity, dedication optional, amount validation, method/fee quote (no hidden charges), consent separate, provider handoff, pending/expired/declined/late review/error/reversed/refund, secure receipt claim |
+| Donor area | own receipts/status, editable preferences and privacy requests, followed programs, support ticket, scheduled giving pause/change/cancel and unknown/failed occurrence (gated) |
+| Fundraiser | approval, selected canonical campaign, link/QR, attribution window, settled/net/reversal metrics, revoked link, privacy-safe share asset and no implied commission |
+| Partner | application and document expiry, tenant switch/team invite/revoke, campaign draft/preview/review/amendment, budget, payout/hold, proof/redaction, export permission/consent, domain setup and preview |
+| Verification/risk | assignment queues, required evidence matrix, review reason, approved/revision/reject/expiry, investigation/hold scope/appeal, protected file access, no leaking identity or medical info |
+| Finance | payment vs settlement, exception queue, statement match, restriction and available calculation, maker vs checker, approval invalidation, reserve/payout pending/unknown/returned, refund/reallocation eligibility; separate permissions |
+| Beneficiary/field | intake and protected consent, assignment/handover, case outcome, deceased/unreachable review, plan/batch/partial delivery, evidence rejected/approved and final closure |
+| Marketing | permissioned pixel/webhook config, consent state, event test safe (synthetic only), source attribution, promotional agreement/budget/costs, revoke/disable, safe report dimensions |
+| Religious giving | type-specific availability, qualified partner, intent/calculator basis, qurban reservation/cutoff/fulfillment, fidyah/wakaf restrictions, authorized proof, blocked/unavailable state (gated) |
+| Corporate and audit | grant/matching promise vs actual settlement, milestones and evidence, reports with methodology/period/version, scoped read-only auditor, full audit trail |
+| Admin | role/policy/version changes, approval and emergency disable controls, event/reconciliation alert state, safe release, audit and support queue |
+
+### Content and interaction contract
+
+Make destructive, high-risk and monetary actions explicit: action amount, source/destination, scope, eligibility, confirm reason, separate approver; unknown outcomes must show pending and prevent redundant submission, not generic success. Show the user's current role and tenant on authenticated screens. Sign-out and tenant changes reset sensitive caches. Responsive tables expose summary/filters and accessible horizontal overflow or card view; don't hide financial fields. Versioned disclosure and verification badge label scope, not guaranteed correctness. No real beneficiary photos in prototypes. Avoid exposing private docs through share previews, downloads or search.
+
+Every PRD domain has a screen group and workflow in [brief](design/brief.md); tests must trace capability IDs, including loading, empty, error, blocked, canceled, partial, review, expired, permission denied and mobile/desktop/keyboard states. Final approved tokens, content assets and prototype remain open OQ-008.
