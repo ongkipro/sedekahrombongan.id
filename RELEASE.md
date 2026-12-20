@@ -1,0 +1,45 @@
+# Release readiness and rollback
+
+Version 0.1 · planned, no production release performed · 2026-12-20
+
+## Release scope
+
+P0 documentation and approvals only. P1 safe-core pilot is a proposal in PRD.md, not approved release scope. P2–P4 and individually gated features require additional change/approval. No actual tag, build, deployment, migration or production rollout exists.
+
+## Entry gates
+
+- [ ] Owner and qualified legal/sharia/finance/operations reviewers confirm identity rights and authorized operator, permitted public collection model, agreements/permits and categories (OQ-001–006).
+- [ ] Approved payment/settlement/custody/fee/refund/disbursement policies and licensed provider; sandbox evidence and reconciliation examples.
+- [ ] Approved data inventory/retention/consent, beneficiary publication policy, staffing/segregation of duties, escalation and support.
+- [ ] Approved technical decisions, design, first-release requirements and operational scope (OQ-007–012); active implementation tasks with verified checks.
+- [ ] Synthetic dev/staging environments separated from production and actual sensitive data; credentials in secrets manager; least privilege.
+
+## Build and verification gates (require real evidence)
+
+| Gate | Evidence to attach |
+|---|---|
+| CI / code quality | verified install/build/typecheck/lint/test commands from repo; pass logs and commit SHA |
+| Functional | FR acceptance traceability; narrow/wide end-to-end donor→receipt, partner→review, payout→evidence and support/refund |
+| Financial | signed callback validation, duplicate and reordered events, amount mismatch, integer balance, concurrency/no overdraw, role separation, full settlement/refund/reversal reconciliation |
+| Security | threat model, dependency/secrets scan, authz negative and tenant isolation tests, webhook/SSRF/upload/access review, privacy/redaction check; no unresolved critical/high launch issues |
+| UX/accessibility | original design accepted, 360/390/768/1280/1440 layouts, keyboard/zoom/contrast, payment errors/consent, performance budgets |
+| Operations | backups, tested restore, monitoring/alert drill, incident/communication playbook, staged migration rehearsal and rollback scenario |
+| Pilot | synthetic and authorized partner pilot, reviewed metrics and residual risks, sign-off by owner/engineering/finance/legal/operations |
+
+No gate is marked passed merely from this planning baseline. Record actually observed check outputs in BUILD-LOG.md.
+
+## Rollout proposal
+
+1. Confirm release candidate and immutable commit; review migrations and backward compatibility, configuration plus secret availability and feature gates.
+2. Rehearse staging with mock/sandbox payments and synthetic cases. Establish backup and pre-release reconciliation snapshot.
+3. Deploy with safe feature flags and no real-money capability until sign-off; smoke key flows and observe metrics.
+4. Enable only approved pilot operator/partners, restrict categories and traffic, reconcile daily; extend only once evidence supports.
+5. Post-rollout verify public information, confirmed payment/receipt and authorized payout/distribution evidence; record outcomes and known limitations.
+
+## Rollback / shutdown
+
+Trigger on money integrity exception, security exposure, unacceptable error rate, data migration degradation, provider uncertainty or loss of required controls. Immediately disable affected money mutation, marketing integrations or publishing as appropriate; do not destroy ledgers or receipts. If schema allows, revert app build; do not blindly reverse destructive migrations. Preserve accepted payment events, audit and provider identifiers. Keep readonly status/help as safe when possible. Reconcile pending/unknown events and provider/bank records, restore via approved recovery process, and perform explicit operator/finance/security sign-off before reopening. Do not send a duplicate charge/payout by assuming timeout means failure.
+
+## Release record
+
+No code or runtime available; all production checks and deployment skipped. The current deliverable is documentation only. Future release record: date, version/tag, commit, scope, approvers, exact tested commands, evidence, rollout result, incidents, rollback outcome and follow-up.
