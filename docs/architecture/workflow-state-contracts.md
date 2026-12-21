@@ -117,3 +117,34 @@ flowchart TD
 | EC-20 | Anonymous donor asks receipt/export, wrong contact, support agent attempts payout | verify claimant; private data not exposed; support lacks payout privilege |
 
 Every workflow/edge case is a proposed contract pending P0 signoff. Implement tests using synthetic fixtures, provider sandbox and actual database concurrency, never production donor data.
+
+## Proposed walkthrough for one shared program
+
+Use a fictional ambulance program to exercise the existing workflows. The first launch cause remains an owner decision. A shared fleet appeal promises eligible operating support. A reserved trip promises an identified service subject to the approved terms. Keep the two purposes distinct throughout the exercise.
+
+| Event | Expected response | Workflow |
+|---|---|---|
+| A representative requests a ride. | Record receipt privately. Explain what the reviewer still needs. Acknowledgment alone grants no publication authority. | WF-04, WF-13 |
+| The donor returns from another campaign. | Show the new purpose, amount and applicable method. Require confirmation of any carried choice and refresh expired quotes. | WF-01, WF-05 |
+| The browser closes and the provider response is delayed. | Recover the original attempt through a verified channel. Repeated notices for that transfer yield one posting. A second settled transfer gets its own record and review. | WF-05, WF-06 |
+| The operator pays for a repair. | Tie the expense to the approved budget. A paid invoice supports an expense claim. A return-to-service record supports vehicle availability. Neither identifies a completed ride. | WF-09, WF-10 |
+| A reserved ride is canceled or disputed. | Keep the service unresolved and open a private support case. Review the original restrictions before a refund or reassignment. Preserve the payment history. | WF-10, WF-11, WF-12, WF-18 |
+| The recipient disputes a published update. | Protect affected material, review the report and publish a dated correction where authorized. A financial correction requires its own evidence. | WF-10, WF-13 |
+
+**Open question.** If assistance is urgent and no gifts have cleared, who can authorize dispatch and which budget covers the shortfall? Resolve under OQ-013 and OQ-015 before promising a service.
+
+## Giving routines
+
+**Proposal · WF-17 and WF-14.** The donor controls each routine. A shared invitation opens a public program. Joining a family activity requires no public membership record. Use these synthetic cases when reviewing [FR-04, FR-05, FR-06 and FR-17](../../PRD.md#giving-together).
+
+| Situation | Expected outcome |
+|---|---|
+| The donor selects a reminder ten minutes after Subuh. | For a fictional local timetable of 04:32 today and 04:33 tomorrow, preview 04:42 and 04:43 in the selected zone. Show the date, source and city. Recalculate after a confirmed city change. |
+| The timetable is stale, the selected day does not exist or a reminder falls within quiet hours. | Explain the skipped occurrence. For a monthly choice of the 31st, preview the next eligible month. Never send a backlog or move an automatic debit. |
+| Two workers process one reminder, or the donor presses skip before dispatch. | Recheck current version and permission at dispatch. Deduplicate by routine and local occurrence. Skip affects that reminder only. Pausing suppresses future reminders until resumed. |
+| A donor changes time zone or stops reminders while one is queued. | Invalidate old queued work and preview the next eligible local date after an edit. Suppress unsent reminders after opt-out. Show any separately active payment plan. |
+| A donor opens a message after the campaign closes. | Show the closure and approved update. Pause future prompts for that program. Require a new choice for a different destination. |
+| A donor stops automatic giving while a charge is in flight. | Follow EC-14. Display the provider result separately. Preserve independently requested reminders and give a direct way to stop them. |
+| Payment status is unknown when a reminder opens. | Offer recovery of the original attempt. Opening the message creates no payment, receipt or donation history entry. |
+
+Timing examples are fictional. The accepted timetable, channel policy, quiet hours and provider cutoff remain open under OQ-009 and OQ-018.

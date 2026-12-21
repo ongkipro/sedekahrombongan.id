@@ -8,6 +8,9 @@
 |---|---|---|---|---|
 | DEC-001 | 2026-12-20 | Product brand/domain target sedekahrombongan.id; Islamic-first product direction inspired by Amalsholeh with breadth/depth benchmarked against Kitabisa | Focus on Muslim giving while supporting a broad humanitarian ecosystem; requires more trust, finance and partner controls than a simple donation site | Owner's product direction; [PRD.md](PRD.md) |
 | DEC-002 | 2026-12-20 | Preserve existing Markdown development kit; fill prepared documents, English technical docs and Indonesian conversation; no application code changes for this documentation task | Keep one source of truth per topic and facilitate contributor handoff | Owner request and [AGENTS.md](AGENTS.md) |
+| DEC-003 | 2026-12-22 | Use AmalSholeh as the primary reference for positioning and the donor experience. Use Kitabisa and the wider benchmark to improve how SR operates. | Keep everyday sedekah easy to understand while making verification, payment recovery and delivery evidence accountable. Operational depth adds staff work even when the donor journey stays short. | Owner clarification on 22 December, refining DEC-001. [Product thesis](PRD.md#1-product-thesis) |
+| DEC-004 | 2026-12-22 | Serve Muslims as the primary audience. Sedekah Rombongan means giving together. Make recurring Sedekah Subuh, other giving routines and reminders central to the product direction. | Friends and families can support one cause while each donor controls their own giving. The interaction model, channels and release phase remain proposals. | Owner clarification on 22 December, extending DEC-003. [Shared giving](PRD.md#giving-together) |
+| DEC-005 | 2026-12-22 | Start the administration dashboard from the owner’s Volum Admin template. | Reuse the interaction patterns and adapt the hierarchy, color and controls to SR staff roles. Template adoption leaves the runtime stack and permission model open. | Owner instruction, [design baseline](DESIGN.md#administration-workspace) |
 
 DEC-001 identifies the requested brand, NOT proof of rights, affiliation, permits, or legal operator. No visual freeze or launch approval.
 
@@ -22,6 +25,7 @@ DEC-001 identifies the requested brand, NOT proof of rights, affiliation, permit
 | PROP-005 | Warm editorial public + civic-trust operations interface; candidate tokens only | Consistent trust and accessibility; requires brand approval | [design/brief.md](design/brief.md) |
 | PROP-006 | Provider-mediated payments, no native stored-value, third-party marketing integrations consent-gated | Reduces payment/compliance complexity; provider dependency | FR-03,06,16 |
 | PROP-007 | Performance, recovery and availability targets from PRD measured in pilot | Explicit quality but capacity/budget TBD | NFR-01–08 |
+| PROP-008 | Evaluate Kitabisa as the primary public UI/UX benchmark alongside AmalSholeh. | The calendar and donation history suit returning donors. Validate the browser journey before final selection under OQ-008 and OQ-020. | [Reference comparison](design/brief.md#reference-choices) |
 
 ## Open questions / launch gates
 
@@ -56,5 +60,11 @@ Existing DEC-001–002 remain unchanged; all PROP-001–007 remain unapproved. D
 | OQ-018 | Recurring mandate and fallback, qurban inventory/cutoff, fidyah/zakat calculation review, wakaf restrictions, approved religious partner proof; wallet-like feature and vouchers only if authorized | Sharia/legal/finance/product | P3 individually gated |
 | OQ-019 | Institutional grant/matching, field logistics, impact indicators and audit report methodology; exact pilot KPIs/capacity and future scope | Product/operations/finance | P2/P4 |
 | OQ-020 | Visual research/brand direction, usability with target donor/partner/staff, original screen prototypes, accessibility and approved evidence | Owner/design | Prior to visual freeze |
+
+### Open details for giving routines
+
+- **OQ-010 · Owner and product.** Choose when to introduce shared invitations and reminder-only routines. Test a shared program link first. A managed group with a member list would require additional permissions and moderation.
+- **OQ-009 and OQ-018 · Product, privacy and religious reviewers.** Select supported channels, consent and quiet-hour rules, a trusted local Subuh timetable, coverage, freshness and a fallback for missing times. Offer a donor-selected clock time until the timetable is approved.
+- **OQ-003, OQ-014 and OQ-018 · Finance and provider.** Confirm supported frequencies, charge windows, advance notices, cancellation cutoff and treatment of an in-flight charge. A prayer timetable cannot authorize a charge.
 
 Use [PRD](PRD.md) capability register, [workflow contracts](docs/architecture/workflow-state-contracts.md), [financial contract](docs/architecture/financial-contract.md), [authorization contract](docs/architecture/authorization-contract.md) to evaluate scenarios. When accepted, add decisions/ADR with exact version, rationale, tradeoff and test impact; keep unapproved proposals flagged.

@@ -56,3 +56,24 @@ No code or runtime available; all production checks and deployment skipped. The 
 - [ ] Confirm feature flags on server and UI, documented operational kill switch, emergency rollback with immutable journal/replay and provider reconciliation. No data loss or silent charge retry.
 
 Release sign-off should be a table with gate ID, named accountable role, evidence link/commit, status and residual risk. Actual release, approval and test execution remain absent; documentation audit is not go-live approval.
+
+## Donor journey evidence
+
+**Proposed SR-P0-08 review.** Use synthetic records for the first walkthrough. Before pilot sign-off, attach the approved scope, environment, run date, accountable reviewer and observed result for each applicable scenario. Keep pending checks visible.
+
+- [ ] A guest entering from search and a shared link can identify the same program, operator, charge, deductions and frequency at both widths. [Design checks](DESIGN.md#proposed-donor-experience)
+- [ ] An interrupted payment retains its reference. Repeated notices produce one posting and a distinct second transfer remains traceable. [Workflow walkthrough](docs/architecture/workflow-state-contracts.md#proposed-walkthrough-for-one-shared-program)
+- [ ] A delayed payout holds the reservation. Settlement or final failure updates availability exactly once. [Balance example](docs/architecture/financial-contract.md#reading-a-campaign-balance)
+- [ ] A representative can follow an authorized case without gaining automatic access to publication or receipt confirmation. [Authority checks](docs/architecture/authorization-contract.md#representative-and-recipient-walkthrough)
+- [ ] A disputed service cannot appear as confirmed solely because a payout settled. The team can reproduce the last approved update and route a correction. [Operational signals](OBSERVABILITY.md#signals-for-the-proposed-donor-journey)
+
+Hold the affected release if a duplicate posting, private disclosure, unexplained balance or unsupported delivery claim remains unresolved. Record the remedy and repeat the failing scenario before sign-off.
+
+## Shared giving and workspace checks
+
+Apply these proposed checks when the corresponding feature enters scope.
+
+- [ ] A shared link opens the approved program. Guests can give once. An inviter cannot inspect another person's gift, reminder or receipt.
+- [ ] Run the [routine scenarios](docs/architecture/workflow-state-contracts.md#giving-routines) with fictional WIB, WITA and WIT schedules. Show that a missing timetable, duplicate dispatch or reminder edit cannot trigger a charge.
+- [ ] Before automatic giving, verify provider authorization, a failed charge, unknown outcome, pause and cancellation during execution in the approved sandbox.
+- [ ] Test [Volum Admin adaptations](DESIGN.md#administration-workspace) with synthetic role data. Verify access denial, focus return, filter restoration and workspace isolation. Remove demo data and preserve required notices.

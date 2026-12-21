@@ -1,9 +1,13 @@
 # Sedekah Rombongan — Digital Philanthropy Platform
 
 **Product:** sedekahrombongan.id  
-**Status:** documentation / discovery baseline as of 2026-12-20; no application code yet.
+**Status:** Product definition · 22 December 2026 · P0
 
-An Islamic-first, inclusive giving platform. The owner selected Amalsholeh's product direction and Kitabisa's operational depth as benchmarks. SR will use its own brand identity and original UX. The intended ecosystem includes public donations, authorized partners, fundraiser networks, verified campaigns, accountable distribution and financial reporting. This repository contains planning documents, not a live donation service or evidence of regulatory authorization.
+Sedekah Rombongan means giving together. The product serves Muslims in Indonesia who want to support a cause with family, friends or their community. Each donor can choose a personal routine, keep their gift private and follow what the group helped deliver. [Sedekah Subuh and regular giving](PRD.md#giving-together)
+
+AmalSholeh guides the positioning and tone. Kitabisa is the proposed public UI/UX reference. The staff dashboard starts from Volum Admin. [Owner decisions](DECISIONS.md)
+
+Start with the [donor journey](PRD.md#1-product-thesis) and [research findings](design/refs/competitive-evidence.md). For the next owner review, use the [open questions](DECISIONS.md) and [active tasks](TASKS.md). The repository contains product and system proposals. Implementation and launch require separate approvals.
 
 ## Start here
 
@@ -36,7 +40,7 @@ All implementation work must pass requirement-level acceptance criteria and expl
 
 ## Deep-audit companion contracts (v0.2)
 
-- [Competitive evidence](design/refs/competitive-evidence.md) — 22 grouped public references, observation and coverage gaps.
+- [Competitive evidence](design/refs/competitive-evidence.md) — 22 source groups, a 31-feature comparison and the limits of the browser evidence.
 - [Workflow/state contracts](docs/architecture/workflow-state-contracts.md) — 20 workflows and 20 failure scenarios.
 - [Financial contract](docs/architecture/financial-contract.md) — 15 invariants and 20 accounting test vectors.
 - [Authorization contract](docs/architecture/authorization-contract.md) — role/action matrix, data classes and 12 negative checks.

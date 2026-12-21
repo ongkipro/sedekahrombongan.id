@@ -80,3 +80,23 @@ The operating allocation payable remains separately tracked; transfer/use requir
 Validate actual licensed scope, merchant/legal operator, contract permission for public donation, settlement account/entity, QRIS merchant classification, billing, availability, methods, limits/expiry, original refund feasibility, signed webhooks and key rotation, dispute/chargeback handling, payouts and status queries, bank statement access, privacy/retention, reconciliation and support. Official references: [PBI 10/2025 effective 31 Mar 2026](https://www.bi.go.id/id/publikasi/peraturan/pages/pbi_102025.aspx), [PADG 32/2025](https://jdih.bi.go.id/Web/DaftarPeraturan/Detail/1296), [BI QRIS details](https://www.bi.go.id/id/fungsi-utama/sistem-pembayaran/ritel/kanal-layanan/qris/default.aspx). Merchant eligibility and all effective provider charges need verification; do not promise a 0% charge merely because BI lists a nonprofit category.
 
 No live payment/payout, private data or regulated giving before operator and policy clearance. Release [gates](../../RELEASE.md) require signed synthetic test evidence and reconciliation, not just UI success.
+
+## Reading a campaign balance
+
+**Proposed discussion case for SR-P0-02.** Use the existing IDR example above. Keep the same fee assumptions throughout. The [benchmark discrepancy](../../design/refs/competitive-evidence.md#what-donors-could-do) motivates the exercise. No competitor rate determines SR policy.
+
+| Moment | Restricted liability | Active reservation | Available for another payout |
+|---|---:|---:|---:|
+| Cleared after allocations | 94,000 | 0 | 94,000 |
+| Payout reserved | 94,000 | 40,000 | 54,000 |
+| Provider response unknown | 94,000 | 40,000 | 54,000 |
+| Payout settles | 54,000 | 0 | 54,000 |
+| Alternative from unknown, final failure before transfer | 94,000 | 0 | 94,000 |
+
+At settlement, IDR 100,000 equals 5,000 operating allocation, 1,000 provider cost, 40,000 paid out and 54,000 remaining. Release the reservation as the payout posts so the public view deducts it once. A delivery report changes the evidence status independently.
+
+For a refund request after payout, finance first checks the original terms, remaining eligibility, prior reversals and competing holds. A request alone carries no settled refund. If eligibility or funding is uncertain, retain the exception for review under FIN-07–09. Reconcile a separate second payment by its own provider reference even if the donor, amount and time resemble the first.
+
+## Giving routines and money movement
+
+**Proposed extension to FIN-02, FIN-08 and V-01.** Starting, editing, opening or skipping a reminder produces zero financial postings. For one authorized debit, replay the same confirmation five times and expect one donation and one logical receipt. A second distinct settlement requires separate reconciliation even when two family members give identical amounts. If a donor cancels while a provider result is unknown, retain the original occurrence for resolution and prevent new charges under the canceled mandate. A public program total must follow its published accounting basis.

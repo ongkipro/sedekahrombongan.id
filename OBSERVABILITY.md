@@ -61,3 +61,20 @@ Align workflow IDs and financial vectors with [workflow/state contracts](docs/ar
 | Legal/reporting | Due report/permit renewal, control gate misconfiguration; alert assigned owner and suspend affected regulated functions |
 
 Define thresholds, escalation recipients, quiet hours, retention and provider SLA after pilot (not hard-coded competitor policies). Alert indexes must not expose donor names, medical data, sensitive campaign/referrer or bank identifiers. Incident evidence is access-restricted and reconciled against provider/bank before reopening. Exercise EC-01–20, V-01–20 and AUTH-01–12 where relevant. No metrics currently measured.
+
+## Signals for the proposed donor journey
+
+Use synthetic exercises first. Define the observation window, update deadline and escalation owner before a pilot. Pair each count with its denominator and display the cutoff. If the denominator is zero, report the measure as unavailable.
+
+| Signal | Unit and denominator | Proposed response |
+|---|---|---|
+| Unresolved payment attempts | Distinct attempts still unknown at the method-specific deadline divided by attempts due for verification in the window | Finance checks the provider and reconciliation queue. Count repeat notices separately. |
+| Report balance mismatch | Published campaign snapshots that fail reconciliation divided by snapshots checked for the same cutoff | Finance reviews adjustments and pauses the affected publication until explained. |
+| Missing service evidence | Deliveries due for review without accepted evidence divided by deliveries due in the window | Operations reviews overdue cases and distinguishes disputed from missing evidence. |
+| Stale updates | Active programs past their agreed update date divided by active programs with an update due | The program owner checks the publication queue and exposes the last verified date. |
+
+Use aggregate counts for these signals. Measure donor comprehension through the [task protocol](PRD.md#proposed-comparison-protocol). Ticket volume alone cannot answer whether a donor understood a commitment.
+
+## Routine health
+
+**Proposal.** Count due reminders by dispatch outcome, including stale timetable, quiet hours, donor skip, withdrawn consent, duplicate suppression and channel failure. Distinguish sender acceptance from confirmed delivery. Track scheduled charges separately from reminders and reconcile each to its own authoritative result. A reminder that triggers a debit, a duplicate payment or a message dispatched after effective opt-out requires immediate investigation. Suppress the affected operation and preserve evidence. Use aggregate counts without prayer preferences, exact reminder times, city or donor identifiers.

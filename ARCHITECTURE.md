@@ -71,6 +71,7 @@ All IDs opaque; tenant_id present for owned records; public vs confidential repr
 | PayoutRequest, Reservation, Approval, PayoutAttempt, Refund, Reallocation | Verified payee, fund availability, distinct approvers, idempotent submission and provider transaction; original transaction reference |
 | Distribution, Allocation, DeliveryEvidence, PublicUpdate | Link payout and approved usage; delivery independently verified |
 | Fundraiser, ReferralLink, Attribution, Event, ConsentSnapshot | Parent campaign, bounded attribution window, reversal adjustment, no donor identity leak |
+| Reminder preference and occurrence | Donor, program, approved channel, consent version, cadence, local zone, optional city and time rule. Recheck eligibility and suppression before sending. |
 | RecurringMandate, ScheduledCharge | Provider mandate token only, next run/cancel, idempotency key per schedule occurrence |
 | SupportTicket, Report, RiskCase, Hold, Appeal | Scoped access, immutable incident timeline |
 | CorporateAgreement, Grant, ImpactIndicator, MetricObservation | Restricted funding, milestones, method and evidence |
@@ -172,3 +173,23 @@ Use explicit interfaces for payment creation, verified callback, status query, s
 - Regulatory: evaluate PBI 10/2025 and PADG 32/2025 effective March 2026 alongside approved PSP agreement. See financial contract. No live provider architecture is selected.
 
 Actual stack, schemas, route names, SLAs, custody and deployment remain unresolved. Do not scaffold based on assumptions; [DECISIONS](DECISIONS.md) and [TASKS](TASKS.md) govern approval.
+
+## Which record supports each donor claim?
+
+**Proposal · 22 December 2026.** Keep the public journey short by answering each question from the record responsible for it. The same program may have many payment attempts, payouts and service events. Preserve their distinct references when building a donor view.
+
+| Donor question | Source of truth | When information is incomplete |
+|---|---|---|
+| What did I choose? | Approved campaign version, purpose, quote, method and consent at commitment | Explain material changes and obtain a fresh choice before a new commitment. Keep the original terms for history. |
+| Did my gift arrive? | Verified payment event matched to the attempt and donation | Display the last verified state and recovery action. Query the provider before allowing a new attempt on an unknown result. |
+| How much remains? | Reconciled journal, reservations, holds and report cutoff | Show when the last reconciled figures were valid. Route unexplained differences to finance. |
+| Did the service happen? | Reviewed evidence linked to the service and its covered period | Report partial work, missing proof or a dispute independently of payout status. |
+| Who may see the update? | Current publication permission and approved redacted version | Suppress withdrawn material from public views while preserving authorized accounting records. |
+
+Exercise these boundaries through [workflows](docs/architecture/workflow-state-contracts.md), [finance examples](docs/architecture/financial-contract.md) and [authority checks](docs/architecture/authorization-contract.md).
+
+## Reminder and payment boundaries
+
+**Proposal.** A reminder worker can send an authorized message or record why it skipped one. Only the mandate workflow can schedule a debit. Editing a city, changing a reminder or opening an invitation cannot modify payment authority. Store the donor-selected city and time zone where needed. Avoid precise device location. Associate a prayer-relative occurrence with its local date and timetable version. If the source is unavailable, expose the gap to the donor and skip that occurrence.
+
+A shared link resolves to the approved public program. Private calendar entries come from separately authorized reminder, payment and receipt records. The calendar labels each event by its source and preserves the donor's local date. [Schedule walkthrough](docs/architecture/workflow-state-contracts.md#giving-routines)

@@ -1,12 +1,19 @@
 # Product Requirements Document — Sedekah Rombongan
 
-**Version:** 0.2 · Deep-audit product definition draft · 2026-12-21 (WIB)  
+**Version:** 0.4 · Product definition draft · 2026-12-22 (WIB)
+
 **Product:** sedekahrombongan.id (SR)  
 **Authority:** Product direction confirmed by the owner in discussion; release scope, policies, and technical selections below are proposals pending approval. This is not a statement of current implementation or regulatory clearance.
 
 ## 1. Product thesis
 
-Build an Islamic-first, inclusive digital philanthropy ecosystem: the product direction and community experience of Amalsholeh.com, the operational depth of Kitabisa.com, and the fundraising/partner capabilities evidenced by Salam Kitabisa. SR must have its own identity, content, and interface, not reproduce a competitor.
+**Positioning · DEC-003 and DEC-004.** Sedekah Rombongan means giving together. The primary audience is Muslims in Indonesia who want to make sedekah a regular part of life, whether they give privately, with family or with a wider community. General humanitarian programs welcome anyone. AmalSholeh is the primary reference for the mission, community tone and experience of choosing a program. SR should feel familiar to someone making a first sedekah and useful to someone returning to follow a cause. Kitabisa, Salam Kitabisa and the wider benchmark inform operational requirements. SR develops its own identity, content and interface.
+
+**Proposed mission.** Help Muslims build a habit of giving together. Let each person choose a need, invite others to help and follow what their combined gifts made possible.
+
+A donor arriving from a shared link should understand the same promise as someone browsing the catalog. For a pooled program, explain the allocation rule and reporting period. For an individual need, explain the service and who may confirm it without exposing private details. The donor can give once, find a receipt and follow updates without accepting a subscription or marketing contact.
+
+**Open questions.** Which needs and Muslim communities should the first pilot serve? Will the operator run all programs, curate authorized partners or do both? Who can verify a case, approve a public story and confirm receipt? Resolve these under OQ-001, OQ-002, OQ-010, OQ-013, OQ-015 and OQ-016. [Decision register](DECISIONS.md)
 
 SR connects donors, verified fundraisers, qualified organizations, beneficiaries, field teams, and eventually institutional partners. It must make giving easy while preserving donor intent, beneficiary dignity, accurate financial records, accountable disbursement, and independently reviewable evidence.
 
@@ -16,7 +23,23 @@ SR connects donors, verified fundraisers, qualified organizations, beneficiaries
 
 **Non-goals:** peer-to-peer lending, investment, securities or profit-sharing, general wallet issuance, insurance underwriting, speculative finance, unauthorized collection/distribution of zakat or wakaf, unconditional guarantee of third-party individual claims, coercive donor acquisition, cloning competitor UI. Do not sell or exploit donor data.
 
-## 2. Evidence and benchmark (reviewed 2026-12-20)
+### Giving together
+
+**Proposed experience.** A family chooses a clean-water program. One person shares the approved program link in a family chat. Another gives once. A third asks for a reminder after Subuh and decides each morning whether to give. Everyone can read the same dated report. Each person's amount, payment status and schedule stay private.
+
+| Donor intention | Proposed experience | Acceptance check |
+|---|---|---|
+| Give together · FR-01.1, FR-01.2, FR-19.11 | Share a program with a short invitation. Show the program goal or pooled purpose, verified progress and latest update. | Two visitors follow the same link and give independently. The public total follows its stated accounting basis. The sender cannot see who opened the link, gave or skipped. Label totals as program-wide. |
+| Give after Subuh · FR-05.14, FR-04.13 | Choose a program, days and either a fixed local time or an approved local Subuh time with a chosen delay. Preview the next occurrence and its time zone. | A donor can select a city without granting GPS access. A fixed clock time is labeled as personal. A missing or stale timetable pauses prayer-relative reminders until restored or the donor chooses a fixed time. |
+| Give regularly · FR-04.13, FR-17.11 | Choose daily, selected weekdays such as Friday, or a monthly date. Offer a reminder with a direct route to review and give. | A reminder can be skipped, paused, edited or stopped. Opening it creates no payment. Preview what happens in shorter months before saving. |
+| Give automatically · FR-06.10–14 | Where approved, show a separate provider authorization for a fixed amount, schedule, purpose and payment method. | The donor can state the next charge, amount, time zone and cancellation terms. A reminder or shared link never supplies payment consent. Each successful occurrence produces one linked receipt. |
+| Follow the outcome · FR-04.11, FR-14.13 | Return to personal receipts and a shared progress report with dated activity, expenses and delivery evidence. | A visitor can explain what the program delivered without seeing private donor activity or a recipient's medical record. |
+
+**Proposed sequencing.** Test a shared link and one-time gift in P1. Use P2 for reminder-only routines and reviewed Subuh timing. Keep automated collection under the P3 provider mandate gate. The owner can prioritize the reminder experience independently under OQ-010. The same cause can support a private one-time gift throughout. [Schedule scenarios](docs/architecture/workflow-state-contracts.md#giving-routines) · [Open decisions](DECISIONS.md#open-details-for-giving-routines)
+
+## 2. Evidence and benchmark
+
+The original public documentation review dates to 20 December 2026. The [evidence register](design/refs/competitive-evidence.md) adds signed-out observations through 22 December and maps F01–F31 to the requirements below. Benchmark priorities are research hypotheses. Section 5 governs proposed delivery phases.
 
 | Evidence | Observed capability | Implication for SR |
 |---|---|---|
@@ -33,6 +56,8 @@ SR connects donors, verified fundraisers, qualified organizations, beneficiaries
 These are public descriptions, not authenticated backend inspections. No competitor conversion rate, traffic, internal stack, market share, or profit is inferred. Public scale metrics have different definitions and dates. Do not claim parity or implementation based on benchmark alone. Design references and capture gaps: [design/brief.md](design/brief.md).
 
 ## 3. Audience and roles
+
+Start research with Muslims who already give after Subuh, people who want a regular routine and people who invite family or friends to help. Ask each person how they organize giving today, what they want to keep private and what they would expect a reminder to do. These are proposed interview groups. Frequency and demand remain unmeasured.
 
 | Actor | Primary job | Access boundary |
 |---|---|---|
@@ -63,9 +88,11 @@ These are public descriptions, not authenticated backend inspections. No competi
 3. Donor chooses fundraiser link → same canonical program → payment → attributed settled transaction, no independent claim on restricted money.
 4. Campaign owner requests payout → verified destination & balance check → substantiation and maker-checker review → authorized payment → reconciliation → delivery evidence → public redacted update.
 5. Suspicious report / stalled funds → triage → hold or investigation → documented decision, donor communication, legally permitted refund/reallocation → ledger/reports.
-6. Donor opts in to scheduled giving → authorized provider mandate → execution/receipt → retry or pause notice → cancel at any time subject to executed transactions.
+6. Donor chooses a routine → sets a reminder and reviews each gift manually, or explicitly opts in to automatic giving → authorized provider mandate → execution/receipt → retry or pause notice → cancel at any time subject to executed transactions.
 7. Authorized religious partner → approved purpose and category policy → distinct fund stream → category-specific delivery evidence.
 8. Institutional partner (later) → proposal → approved allocation → milestones → impact and financial reporting.
+
+The public experience will evaluate Kitabisa as a UI/UX candidate under PROP-008. The staff dashboard starts from Volum Admin under DEC-005. Use the [design brief](design/brief.md#reference-choices) for the role of each reference.
 
 ## 5. Scope and phases
 
@@ -73,7 +100,7 @@ The owner confirmed the destination, not the release sequence. Proposed delivery
 
 - **P0 Definition and gates:** approve launch entity/brand rights, legal/fund-flow model, requirements, visual direction, technology selection, testable contracts.
 - **P1 Safe core (proposed first production slice):** curated campaigns from authorized operators; public discovery and checkout with licensed PSP, transaction ledger, receipts, verification, payout, evidence, support and audit; mobile-first responsive web. Use IDR, local time display and no self-issued stored value. Sandbox until operational/legal gates pass.
-- **P2 Partner and growth:** verified organizations, role-scoped workspace, fundraiser links, donor lifecycle, reporting, consent-aware analytics, partner webhooks; roll out controlled pilots.
+- **P2 Partner and growth:** reminder-only giving routines and approved Subuh timing, verified organizations, role-scoped workspace, fundraiser links, donor lifecycle, reporting, consent-aware analytics, partner webhooks; roll out controlled pilots.
 - **P3 Expansion:** co-branding, domain verification, recurring provider mandates, additional religious products with independent approval; institutional and field operations where required.
 - **P4 Ecosystem:** advanced CSR/impact, integrations, richer personalization and optional native apps after data-supported need. Do not launch all financial categories at once.
 - **GATED:** wallet/stored-value, collection on behalf of third parties, zakat/wakaf/qurban/fidyah, cross-border processing/delivery, financial guarantees, fundraising compensation and AI decisioning require specific compliance, security, and operational signoff.
@@ -107,12 +134,15 @@ All requirements are target outcomes; Phase assignments are proposals. AC means 
 - FR-04.2 Preference center and privacy requests (access, correction/deletion where permitted) separate marketing consent from necessary service communication.
 - **AC:** cross-account donation/receipt access denied; withdrawal stops optional outbound communication; anonymous display redacts identity publicly but preserves required transaction records; lawful retention holds are documented, not silently deleted.
 
-### FR-05 — Islamic giving (P3, GATED except general donation/sedekah subject to P1 approval)
+### FR-05 — Islamic giving (P1 general sedekah subject to approval, P2 reminder content, P3 gated categories)
 - FR-05.1 Distinguish zakat, infak, sedekah, wakaf, qurban, fidyah; version eligibility, authorized recipient/partner, applicable restrictions, calculation and allocation policies.
 - FR-05.2 Ensure separate accounting by restricted purpose, zakat calculation disclosures, wakaf/rule-specific consent and authorized delivery; qurban fulfillment evidence. Never represent generic charity as legally qualified zakat/wakaf.
 - **AC:** unapproved categories are disabled at API and UI; restricted fund cannot pay an incompatible purpose; valid category shows partner/conditions/receipt and obtains required consent; reports preserve fund type and evidence.
 
 ### FR-06 — Recurring giving (P3)
+
+This domain covers automatic payments. Reminder-only routines use FR-04.13, FR-05.14 and FR-17.11. [Giving together](#giving-together)
+
 - FR-06.1 Configure amount, cadence, purpose, provider mandate, time zone, next run and cancellation.
 - FR-06.2 Create separate linked donation/receipt per successful charge and handle retry, expired mandate, unavailable campaign, insufficient funds and pause/cancel.
 - **AC:** failed charge creates no settled donation; retry does not double-charge; canceled mandate cannot initiate future charges; campaign change requires donor-approved fallback or pause.
@@ -223,6 +253,21 @@ All requirements are target outcomes; Phase assignments are proposals. AC means 
 - Net program allocation = confirmed gross less authorized operational/payment allocations, refunds/reversals; audit to ledger.
 - Cost per confirmed new donor / donation; marketing budget not automatically taken from restricted funds.
 - KPI owners/targets and reporting periods are open until pilot baselines exist.
+
+### Proposed comparison protocol
+
+For SR-P0-05 and SR-P0-07, compare equivalent tasks at 390 × 844 and 1440 × 900. Alternate the order across participants. Record the number attempting each task, unassisted correct completions, mistakes and requests for help by role and width. Compare times among correct completions. Set thresholds before testing. Use fictional cases for payments, private records and disputes.
+
+| Task | Observable success | Failure to catch |
+|---|---|---|
+| Decide whether to give · FR-01, FR-03 | From the catalog or a shared link, the donor explains the intended recipient or allocation rule, total charge, deductions and frequency. | A remembered method or new campaign changes the commitment unnoticed. |
+| Resume an interrupted gift · FR-03, FR-04 | The donor finds the latest confirmed state and next action for the original payment. | A refresh creates a second charge or treats an unknown result as failure. |
+| Follow a request · FR-13 | The applicant can tell whether a case was received or approved while keeping the story private. | A representative's authority to apply also grants publishing rights. |
+| Verify delivery · FR-14, FR-19 | The reader reconciles the published balance and identifies which service was confirmed. The reviewer locates the evidence and approver. | A payout alone marks a service complete. |
+
+A comparative claim requires a measured baseline and a tested SR prototype. Mark inaccessible competitor steps as unknown and report SR-only results separately.
+
+For the [giving routines](#giving-together), ask one participant to invite a friend and another to schedule Subuh reminders without authorizing payments. Then show a fictional authorized plan. Ask what happens tomorrow, what the inviter can see and how to stop future charges. Record mistaken payment expectations separately from navigation errors. Treat any unintended charge or disclosure as a blocking failure.
 
 ## 10. Launch conditions and questions
 
@@ -389,8 +434,8 @@ Every domain includes the original requirements and five detailed rows (.10–.1
 | FR-01 | WF-01, WF-08 | EC-03, EC-11, EC-16; public projection and accessible discovery |
 | FR-02 | WF-04, WF-08, WF-12 | EC-03, EC-08, EC-16; AUTH-11 and version conflict |
 | FR-03 | WF-05, WF-06 | EC-01–04, EC-15; FIN-01–04, FIN-08, FIN-10–11; V-01–03, V-11–12, V-16 |
-| FR-04 | WF-02, WF-18 | EC-10, EC-20; AUTH-05, AUTH-08–09 |
-| FR-05 | WF-15 | EC-08–09; FIN-05, FIN-15; V-13, V-19–20; category policy signoff |
+| FR-04 | WF-02, WF-17, WF-18 | EC-10, EC-20; AUTH-05, AUTH-08–09 |
+| FR-05 | WF-15, WF-17 | EC-08–09; FIN-05, FIN-15; V-13, V-19–20; category policy signoff |
 | FR-06 | WF-14 | EC-01, EC-03, EC-14; FIN-08; provider sandbox mandate and cancel race |
 | FR-07 | WF-07, WF-17 | EC-10, EC-13, EC-19; AUTH-01, AUTH-06, AUTH-10 |
 | FR-08 | WF-03, WF-04, WF-20 | EC-06, EC-10, EC-16; AUTH-01–04, AUTH-09 |

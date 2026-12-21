@@ -65,3 +65,20 @@ Data inventory must identify legal controller/processor and lawful basis, proces
 - AUTH-12 audit logs preserve actor + reason + old/new state, no secrets or identity/medical payload; tamper attempt fails.
 
 Before implementation fix actual policy, permissions, staff boundaries, emergency review and data governance with the owner and qualified reviewers (OQ-006/009/012). Use generated role/resource fixtures and all negative test cases in release gates.
+
+## Representative and recipient walkthrough
+
+**Proposal for SR-P0-04 · FR-13 and FR-14.** Test one fictional case with three people. The representative files the request, the recipient controls the permitted disclosure and the assigned reviewer examines the evidence. Confirm actual authority under OQ-016, especially for minors or people who need a legal representative.
+
+| Attempt | Expected result |
+|---|---|
+| An applicant presents a tracking reference without proof of access. | Offer private recovery. Reveal no case details or medical information. |
+| A verified representative checks an assigned request. | Show the permitted status and next action. Assess permission to publish or attest to receipt separately. |
+| A field officer records completion while the recipient disputes it. | Preserve both reports and the role of each reporter. Route the disputed claim for review. |
+| A recipient withdraws permission for an image. | Remove the affected public projection and invalidate cached copies under the approved policy. Keep financial audit access limited to authorized roles. |
+
+For each step, verify the same scope in the UI, direct resource access, exports and background jobs. Record the decision and reason without copying private evidence into operational logs.
+
+## Shared invitations and private routines
+
+**Proposal · FR-04.13, FR-17.11.** An inviter can share the approved program and public report. A recipient chooses their own amount, channel and schedule. Test that an inviter cannot list participants, inspect individual gifts or change another person's routine. The donor must verify access before viewing or changing a private schedule. Support may inspect an authorized delivery outcome and reason class. Keep prayer preferences, city and individual activity out of shared links, partner exports and advertising audiences. Recheck permission before dispatch under EC-13.
